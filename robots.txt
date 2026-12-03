@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ludocasharena.vercel.app/sitemap.xml
