@@ -17,6 +17,13 @@
     body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;width:340px;height:340px;border-radius:50%;filter:blur(85px);opacity:.23;animation:lightDrift 9s ease-in-out infinite alternate}
     body:before{background:#168bff;top:-130px;left:-140px}
     body:after{background:#ff9d24;right:-150px;bottom:-130px;animation-delay:-4s}
+    /* Floating Ludo-themed background layer */
+    .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .bubble{position:absolute;bottom:-90px;border-radius:50%;border:1px solid rgba(190,230,255,.38);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.42),rgba(110,190,255,.10) 38%,rgba(70,150,230,.025) 72%);box-shadow:inset -5px -8px 18px rgba(115,190,255,.10),0 0 18px rgba(115,190,255,.10);animation:bubbleRise linear infinite}
+    .bubble:after{content:"";position:absolute;width:24%;height:24%;top:19%;left:22%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1px)}
+    .ludo-piece{position:absolute;bottom:-100px;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;font-size:25px;opacity:.25;filter:drop-shadow(0 0 10px currentColor);animation:pieceRise linear infinite}
+    .piece-red{color:#ff596b}.piece-green{color:#52e6a0}.piece-yellow{color:#ffd05a}.piece-blue{color:#61baff}
+    .board-tile{position:absolute;width:34px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:9px;opacity:.16;transform:rotate(45deg);animation:tileDrift 13s ease-in-out infinite alternate}
     .wrap{width:min(100%,560px);position:relative;z-index:1}
     .card{position:relative;isolation:isolate;overflow:hidden;background:rgba(18,29,47,.94);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:30px 24px;text-align:center;box-shadow:0 22px 70px #0009,0 0 34px #329cff18}
     .card:before{content:"";position:absolute;z-index:-1;inset:-2px;background:linear-gradient(115deg,transparent 18%,#58c8ff20 42%,transparent 62%);transform:translateX(-110%);animation:cardShine 8s ease-in-out infinite}
@@ -38,16 +45,39 @@
     .detail strong{font-size:14px}
     .note{font-size:12px;color:#8fa0b8;line-height:1.6;margin:20px 0 0}
     .foot{color:#71829b;font-size:12px;text-align:center;margin-top:18px}
+    @keyframes bubbleRise{0%{transform:translate3d(0,0,0) scale(.72);opacity:0}12%{opacity:.55}82%{opacity:.35}100%{transform:translate3d(35px,-115vh,0) scale(1.12);opacity:0}}
+    @keyframes pieceRise{0%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}12%{opacity:.24}75%{opacity:.2}100%{transform:translate3d(-28px,-118vh,0) rotate(24deg);opacity:0}}
+    @keyframes tileDrift{from{transform:translate3d(0,0,0) rotate(45deg)}to{transform:translate3d(25px,-35px,0) rotate(105deg)}}
     @keyframes logoFloat{0%,100%{transform:translateY(0);box-shadow:0 0 18px #ffb52e70,0 0 42px #ff9c2b36}50%{transform:translateY(-7px);box-shadow:0 0 25px #ffca4c99,0 0 58px #ff9c2b55}}
     @keyframes buttonGlow{0%,100%{filter:brightness(1);box-shadow:0 8px 24px #f09b2c45,0 0 18px #ffb52e20}50%{filter:brightness(1.08);box-shadow:0 8px 30px #f09b2c70,0 0 30px #ffb52e42}}
     @keyframes buttonShine{0%,65%{left:-45%}85%,100%{left:130%}}
     @keyframes cardShine{0%,72%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
     @keyframes lightDrift{from{transform:translate(0,0) scale(.9)}to{transform:translate(45px,-25px) scale(1.18)}}
-    @media(max-width:380px){.card{padding:25px 17px}.details{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+    @media(max-width:380px){.card{padding:25px 17px}.details{grid-template-columns:1fr}.ludo-piece{font-size:21px;width:34px;height:34px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.bubble,.ludo-piece{display:none}}
   </style>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true">
+    <span class="bubble" style="left:5%;width:24px;height:24px;animation-duration:17s;animation-delay:-4s"></span>
+    <span class="bubble" style="left:17%;width:13px;height:13px;animation-duration:13s;animation-delay:-9s"></span>
+    <span class="bubble" style="left:31%;width:34px;height:34px;animation-duration:21s;animation-delay:-13s"></span>
+    <span class="bubble" style="left:48%;width:18px;height:18px;animation-duration:15s;animation-delay:-6s"></span>
+    <span class="bubble" style="left:64%;width:29px;height:29px;animation-duration:19s;animation-delay:-11s"></span>
+    <span class="bubble" style="left:79%;width:15px;height:15px;animation-duration:14s;animation-delay:-2s"></span>
+    <span class="bubble" style="left:92%;width:38px;height:38px;animation-duration:23s;animation-delay:-16s"></span>
+
+    <span class="ludo-piece piece-red" style="left:8%;animation-duration:24s;animation-delay:-12s">🔴</span>
+    <span class="ludo-piece piece-green" style="left:26%;animation-duration:29s;animation-delay:-20s">🟢</span>
+    <span class="ludo-piece piece-yellow" style="left:43%;animation-duration:26s;animation-delay:-8s">🎲</span>
+    <span class="ludo-piece piece-blue" style="left:61%;animation-duration:31s;animation-delay:-24s">🔵</span>
+    <span class="ludo-piece piece-red" style="left:76%;animation-duration:27s;animation-delay:-15s">⭐</span>
+    <span class="ludo-piece piece-green" style="left:91%;animation-duration:25s;animation-delay:-5s">🎲</span>
+
+    <span class="board-tile" style="left:12%;top:20%;background:rgba(255,75,95,.25)"></span>
+    <span class="board-tile" style="right:13%;top:28%;background:rgba(69,190,255,.25);animation-delay:-5s"></span>
+    <span class="board-tile" style="left:78%;bottom:13%;background:rgba(255,202,75,.22);animation-delay:-8s"></span>
+  </div>
   <main class="wrap">
     <section class="card">
       <div class="logo">
